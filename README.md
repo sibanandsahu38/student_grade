@@ -155,15 +155,6 @@ Grade   : A
 
 ---
 
-## 📸 Preview
-
-Add a screenshot here:
-
-```markdown
-![Preview](images/demo.png)
-```
-
----
 
 ## 👨‍💻 Author
 
