@@ -1,10 +1,3 @@
-/*
- * Student Grade Manager
- * -----------------------
- * Demonstrates: structs, arrays of structs, functions, basic statistics
- * (average, highest, lowest) and letter-grade assignment.
- */
-
 #include <stdio.h>
 #include <string.h>
 
@@ -13,7 +6,7 @@
 
 typedef struct {
     char name[NAME_LEN];
-    float scores[5];   // up to 5 subject scores per student
+    float scores[5]; 
     int num_scores;
     float average;
     char letter_grade;
@@ -21,8 +14,6 @@ typedef struct {
 
 Student students[MAX_STUDENTS];
 int student_count = 0;
-
-// Calculate average score for a single student
 float calculate_average(Student* s) {
     float sum = 0;
     for (int i = 0; i < s->num_scores; i++) {
@@ -31,7 +22,6 @@ float calculate_average(Student* s) {
     return s->num_scores > 0 ? sum / s->num_scores : 0;
 }
 
-// Assign a letter grade based on average score
 char assign_letter_grade(float average) {
     if (average >= 90) return 'A';
     if (average >= 80) return 'B';
@@ -40,7 +30,6 @@ char assign_letter_grade(float average) {
     return 'F';
 }
 
-// Add a new student with their scores
 void add_student() {
     if (student_count >= MAX_STUDENTS) {
         printf("Cannot add more students. Limit reached.\n");
@@ -50,7 +39,7 @@ void add_student() {
     Student* s = &students[student_count];
 
     printf("Enter student name: ");
-    scanf(" %[^\n]", s->name);  // reads full line including spaces
+    scanf(" %[^\n]", s->name); 
 
     printf("How many subject scores (1-5)? ");
     scanf("%d", &s->num_scores);
@@ -71,7 +60,6 @@ void add_student() {
     printf("Added %s with average %.2f (%c)\n", s->name, s->average, s->letter_grade);
 }
 
-// Display all students in a table
 void display_all() {
     if (student_count == 0) {
         printf("No students recorded yet.\n");
@@ -86,7 +74,6 @@ void display_all() {
     }
 }
 
-// Find and display class statistics
 void class_statistics() {
     if (student_count == 0) {
         printf("No students recorded yet.\n");
@@ -117,8 +104,6 @@ void class_statistics() {
     printf("Highest average: %.2f (%s)\n", highest, students[highest_idx].name);
     printf("Lowest average: %.2f (%s)\n", lowest, students[lowest_idx].name);
 }
-
-// Search for a student by name
 void search_student() {
     char query[NAME_LEN];
     printf("Enter name to search: ");
