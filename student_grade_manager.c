@@ -1,12 +1,13 @@
 #include <stdio.h>
 #include <string.h>
 
-#define MAX_STUDENTS 50
+#define MAX_STUDENTS 100
 #define NAME_LEN 50
 
 typedef struct {
+    int roll_no;
     char name[NAME_LEN];
-    float scores[5]; 
+    float scores[10];
     int num_scores;
     float average;
     char letter_grade;
@@ -14,6 +15,7 @@ typedef struct {
 
 Student students[MAX_STUDENTS];
 int student_count = 0;
+
 float calculate_average(Student* s) {
     float sum = 0;
     for (int i = 0; i < s->num_scores; i++) {
@@ -30,6 +32,13 @@ char assign_letter_grade(float average) {
     return 'F';
 }
 
+int roll_no_exists(int roll_no) {
+    for (int i = 0; i < student_count; i++) {
+        if (students[i].roll_no == roll_no) return 1;
+    }
+    return 0;
+}
+
 void add_student() {
     if (student_count >= MAX_STUDENTS) {
         printf("Cannot add more students. Limit reached.\n");
@@ -38,12 +47,19 @@ void add_student() {
 
     Student* s = &students[student_count];
 
-    printf("Enter student name: ");
-    scanf(" %[^\n]", s->name); 
+    printf("Enter roll number: ");
+    scanf("%d", &s->roll_no);
+    if (roll_no_exists(s->roll_no)) {
+        printf("A student with roll number %d already exists. Student not added.\n", s->roll_no);
+        return;
+    }
 
-    printf("How many subject scores (1-5)? ");
+    printf("Enter student name: ");
+    scanf(" %[^\n]", s->name);
+
+    printf("How many subject scores (1-10)? ");
     scanf("%d", &s->num_scores);
-    if (s->num_scores < 1 || s->num_scores > 5) {
+    if (s->num_scores < 1 || s->num_scores > 10) {
         printf("Invalid number of scores. Defaulting to 1.\n");
         s->num_scores = 1;
     }
@@ -57,7 +73,7 @@ void add_student() {
     s->letter_grade = assign_letter_grade(s->average);
 
     student_count++;
-    printf("Added %s with average %.2f (%c)\n", s->name, s->average, s->letter_grade);
+    printf("Added %s (Roll No: %d) with average %.2f (%c)\n", s->name, s->roll_no, s->average, s->letter_grade);
 }
 
 void display_all() {
@@ -66,11 +82,11 @@ void display_all() {
         return;
     }
 
-    printf("\n%-20s%-10s%-10s\n", "Name", "Average", "Grade");
-    printf("--------------------------------------\n");
+    printf("\n%-10s%-20s%-10s%-10s\n", "Roll No", "Name", "Average", "Grade");
+    printf("----------------------------------------------\n");
     for (int i = 0; i < student_count; i++) {
-        printf("%-20s%-10.2f%-10c\n",
-               students[i].name, students[i].average, students[i].letter_grade);
+        printf("%-10d%-20s%-10.2f%-10c\n",
+               students[i].roll_no, students[i].name, students[i].average, students[i].letter_grade);
     }
 }
 
@@ -101,9 +117,10 @@ void class_statistics() {
 
     printf("\n=== Class Statistics ===\n");
     printf("Class average: %.2f\n", class_average);
-    printf("Highest average: %.2f (%s)\n", highest, students[highest_idx].name);
-    printf("Lowest average: %.2f (%s)\n", lowest, students[lowest_idx].name);
+    printf("Highest average: %.2f (%s, Roll No: %d)\n", highest, students[highest_idx].name, students[highest_idx].roll_no);
+    printf("Lowest average: %.2f (%s, Roll No: %d)\n", lowest, students[lowest_idx].name, students[lowest_idx].roll_no);
 }
+
 void search_student() {
     char query[NAME_LEN];
     printf("Enter name to search: ");
@@ -111,7 +128,7 @@ void search_student() {
 
     for (int i = 0; i < student_count; i++) {
         if (strcmp(students[i].name, query) == 0) {
-            printf("\nFound: %s\n", students[i].name);
+            printf("\nFound: %s (Roll No: %d)\n", students[i].name, students[i].roll_no);
             printf("Scores: ");
             for (int j = 0; j < students[i].num_scores; j++) {
                 printf("%.1f ", students[i].scores[j]);
@@ -121,6 +138,39 @@ void search_student() {
         }
     }
     printf("Student '%s' not found.\n", query);
+}
+
+// Prints students ranked by average score, highest first.
+void print_toppers() {
+    if (student_count == 0) {
+        printf("No students recorded yet.\n");
+        return;
+    }
+
+    // Copy so the original students[] order is untouched.
+    Student sorted[MAX_STUDENTS];
+    for (int i = 0; i < student_count; i++) {
+        sorted[i] = students[i];
+    }
+
+    // Simple descending bubble sort by average (fine for MAX_STUDENTS = 50).
+    for (int i = 0; i < student_count - 1; i++) {
+        for (int j = 0; j < student_count - 1 - i; j++) {
+            if (sorted[j].average < sorted[j + 1].average) {
+                Student temp = sorted[j];
+                sorted[j] = sorted[j + 1];
+                sorted[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("\n=== Toppers List ===\n");
+    printf("%-6s%-10s%-20s%-10s%-10s\n", "Rank", "Roll No", "Name", "Average", "Grade");
+    printf("--------------------------------------------------------\n");
+    for (int i = 0; i < student_count; i++) {
+        printf("%-6d%-10d%-20s%-10.2f%-10c\n",
+               i + 1, sorted[i].roll_no, sorted[i].name, sorted[i].average, sorted[i].letter_grade);
+    }
 }
 
 int main() {
@@ -133,7 +183,8 @@ int main() {
         printf("2. Display all students\n");
         printf("3. Class statistics\n");
         printf("4. Search student by name\n");
-        printf("5. Exit\n");
+        printf("5. Toppers list\n");
+        printf("6. Exit\n");
         printf("Enter choice: ");
 
         if (scanf("%d", &choice) != 1) {
@@ -156,6 +207,9 @@ int main() {
                 search_student();
                 break;
             case 5:
+                print_toppers();
+                break;
+            case 6:
                 printf("Goodbye!\n");
                 return 0;
             default:
