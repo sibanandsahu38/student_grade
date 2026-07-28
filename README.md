@@ -1,82 +1,121 @@
-# 🎓 Student Grade Manager (C)
+<div align="center">
 
-<p align="center">
+# 🎓 Student Grade Management System (C)
 
-![C](https://img.shields.io/badge/Language-C-blue?style=for-the-badge&logo=c)
-![CLI](https://img.shields.io/badge/Platform-CLI-success?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+### Efficiently Manage Student Records, Calculate Grades & Analyze Academic Performance
+
+A **menu-driven console application** written in **C** that enables users to manage student records, calculate grades automatically, generate class statistics, rank students based on academic performance, and perform complete CRUD (Create, Read, Update, Delete) operations.
+
+![Language](https://img.shields.io/badge/Language-C-blue?style=for-the-badge&logo=c)
+![Platform](https://img.shields.io/badge/Platform-CLI-success?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-</p>
+![Stars](https://img.shields.io/github/stars/sibanandsahu38/student_grade?style=for-the-badge)
+![Forks](https://img.shields.io/github/forks/sibanandsahu38/student_grade?style=for-the-badge)
+![Last Commit](https://img.shields.io/github/last-commit/sibanandsahu38/student_grade?style=for-the-badge)
+![Repo Size](https://img.shields.io/github/repo-size/sibanandsahu38/student_grade?style=for-the-badge)
+![Top Language](https://img.shields.io/github/languages/top/sibanandsahu38/student_grade?style=for-the-badge)
+![Code Size](https://img.shields.io/github/languages/code-size/sibanandsahu38/student_grade?style=for-the-badge)
+![Visitors](https://visitor-badge.laobi.icu/badge?page_id=sibanandsahu38.student_grade)
 
----
-
-> A **menu-driven command-line application** written in **C** that allows users to manage student records, calculate grades automatically, generate class statistics, and search students efficiently.
-
----
-
-## ✨ Features
-
-✅ Add student records with **1–5 subject scores**
-
-✅ Calculate average marks automatically
-
-✅ Assign letter grades (A–F)
-
-✅ Display all students in a formatted table
-
-✅ View class statistics
-- Highest Scorer
-- Lowest Scorer
-- Class Average
-
-✅ Search students by name
-
-✅ Simple and user-friendly CLI interface
+</div>
 
 ---
 
-## 🛠 Technologies Used
+# 🎯 Project Objective
 
-| Technology | Purpose |
-|------------|---------|
-| C | Programming Language |
-| GCC | Compiler |
-| CLI | User Interface |
+The **Student Grade Management System** is a console-based application developed in **C** to simplify student record management. It enables users to maintain student information, calculate grades automatically, generate class statistics, display topper rankings, and manage records through an intuitive menu-driven interface.
 
 ---
 
-## 📂 Project Structure
+# 📚 Table of Contents
 
-```text
-Student-Grade-Manager/
-│
-├── student_grade_manager.c
-├── README.md
-└── images/
-    └── demo.png
-```
-
----
-
-## 📚 Concepts Demonstrated
-
-- Structures (`struct`)
-- Arrays of Structures
-- Functions
-- Loops
-- Conditional Statements
-- Searching
-- String Handling
-- Menu Driven Programming
-- Data Processing
+- ✨ Features
+- 🚀 Project Highlights
+- 🛠️ Tech Stack
+- 📊 Functional Modules
+- 🏅 Grade Criteria
+- 📂 Project Structure
+- 🚀 Getting Started
+- ▶️ Sample Execution
+- 🧠 Concepts Covered
+- 🎓 Educational Value
+- ⚠️ Limitations
+- 🔮 Possible Enhancements
+- 🤝 Contributing
+- 📄 License
+- 👨‍💻 Author
+- ⭐ Support
 
 ---
 
-## 🏅 Grade Criteria
+# ✨ Features
 
-| Average | Grade |
-|:-------:|:-----:|
+- 👨‍🎓 Add student records with Roll Number and Name
+- 📚 Store marks for 1–5 subjects
+- 🧮 Automatically calculate average marks
+- 🏆 Automatically assign letter grades (A–F)
+- 📋 Display all student records in a formatted table
+- 🔍 Search students by Roll Number or Name
+- ✏️ Update existing student records
+- 🗑️ Delete student records
+- 🥇 Display topper list in descending order of average marks
+- 📈 Generate class statistics
+  - Highest Scorer
+  - Lowest Scorer
+  - Class Average
+- 🖥️ Interactive menu-driven interface
+- 📚 Beginner-friendly implementation using C
+
+---
+
+# 🚀 Project Highlights
+
+✅ Roll Number based student management
+
+✅ Automatic grade calculation
+
+✅ CRUD operations
+
+✅ Student ranking system
+
+✅ Class performance analysis
+
+✅ Menu-driven CLI
+
+✅ Modular C programming
+
+---
+
+# 🛠️ Tech Stack
+
+| Category | Technology |
+|----------|------------|
+| Language | C |
+| Compiler | GCC |
+| Platform | Command Line Interface (CLI) |
+| Concepts | Structures, Arrays, Functions |
+
+---
+
+# 📊 Functional Modules
+
+- ➕ Add Student
+- 📄 Display Student Records
+- 🔍 Search Student
+- ✏️ Update Student
+- 🗑️ Delete Student
+- 🏆 Topper Ranking
+- 📊 Class Statistics
+- 🎓 Grade Calculation
+
+---
+
+# 🏅 Grade Criteria
+
+| Average Marks | Grade |
+|:-------------:|:-----:|
 | 90 – 100 | 🟢 A |
 | 80 – 89 | 🔵 B |
 | 70 – 79 | 🟡 C |
@@ -85,97 +124,172 @@ Student-Grade-Manager/
 
 ---
 
-## 🚀 Getting Started
+# 📂 Project Structure
 
-### Compile
+```text
+student-grade-management-system-c
+│
+├── student_grade_manager.c
+├── README.md
+├── LICENSE
+
+```
+
+---
+
+# 🚀 Getting Started
+
+## Clone Repository
+
+```bash
+git clone https://github.com/sibanandsahu38/student-grade-management-system-c.git
+cd student-grade-management-system-c
+```
+
+## Compile
 
 ```bash
 gcc student_grade_manager.c -o student_grade_manager
 ```
 
-### Run
+## Run
+
+### Linux / macOS
 
 ```bash
 ./student_grade_manager
 ```
 
----
+### Windows
 
-## 📷 Sample Output
-
-```text
-=============================
-   Student Grade Manager
-=============================
-
-1. Add Student
-2. Display Students
-3. Class Statistics
-4. Search Student
-5. Exit
-
-Enter Choice: 1
-
-Enter Student Name: Priya Sharma
-Enter Number of Subjects (1-5): 3
-
-Enter Score 1: 92
-Enter Score 2: 88
-Enter Score 3: 95
-
-Student Added Successfully!
-
-Average : 91.67
-Grade   : A
+```bash
+student_grade_manager.exe
 ```
 
 ---
 
-## 📊 Skills Demonstrated
+# ▶️ Sample Execution
 
-- Struct-based Data Organization
-- Modular Programming
-- Arrays
+```text
+==============================
+ Student Grade Management System
+==============================
+
+1. Add Student
+2. Display Students
+3. Search Student
+4. Update Student
+5. Delete Student
+6. Topper List
+7. Class Statistics
+8. Exit
+
+Enter Choice: 1
+
+Enter Roll Number : 101
+Enter Student Name : Priya Sharma
+Enter Number of Subjects (1-5): 3
+
+Enter Marks:
+92
+88
+95
+
+Average : 91.67
+Grade   : A
+
+Student Added Successfully!
+```
+
+---
+
+# 🧠 Concepts Covered
+
+- Structures (`struct`)
+- Arrays of Structures
 - Functions
-- String Manipulation
-- Searching Algorithms
-- User Input Validation
-- Command-Line Application Development
+- Loops
+- Conditional Statements
+- Searching
+- Sorting
+- CRUD Operations
+- String Handling
+- Menu-Driven Programming
+- Data Processing
 
 ---
 
-## 🚀 Future Improvements
+# 🎓 Educational Value
 
-- 💾 File Storage
-- 📂 Load Existing Records
-- 📊 Sort Students
-- ✏ Update Records
-- ❌ Delete Records
-- 📄 Export CSV Reports
+This project demonstrates practical implementation of:
+
+- Student Record Management
+- Structures in C
+- Arrays of Structures
+- CRUD Operations
+- Searching Techniques
+- Sorting Student Records
+- Grade Calculation Logic
+- Data Processing
+- Menu-Driven Programming
 
 ---
 
+# ⚠️ Limitations
 
-## 👨‍💻 Author
+- Records are stored in memory only.
+- Data is not persistent after the program exits.
+- Maximum number of students depends on the configured array size.
+
+---
+
+# 🔮 Possible Enhancements
+
+- 💾 File-based data storage
+- 🔐 Password-protected admin login
+- 📄 Export reports to CSV
+- 📊 Subject-wise performance analytics
+- 📈 Graphical performance reports
+- 🎨 ANSI-colored console interface
+
+---
+
+# 🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome.
+
+If you'd like to improve this project, feel free to fork the repository and submit a pull request.
+
+---
+
+# 📄 License
+
+This project is licensed under the **MIT License**.
+
+---
+
+# 👨‍💻 Author
 
 **Sibanand Sahu**
 
 🎓 B.Tech – Computer Science & Engineering (AI & ML)
 
-🌱 Currently Learning
-- C Programming
-- Data Structures & Algorithms
-- Git & GitHub
-- Open Source
+💻 Passionate about Data Structures, Competitive Programming, Open Source, and Software Development.
 
 ---
 
-## ⭐ Support
+# ⭐ Support
 
-If you found this project helpful, **give it a Star!**
+If you found this project useful, consider giving it a ⭐ on GitHub.
+
+Your support motivates me to build more educational and open-source projects.
 
 ---
 
-## 📄 License
+<div align="center">
 
-This project is licensed under the **MIT License**.
+### 🚀 Happy Coding!
+
+Made with ❤️ in C
+
+</div>
