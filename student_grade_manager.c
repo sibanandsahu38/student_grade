@@ -3,11 +3,12 @@
 
 #define MAX_STUDENTS 100
 #define NAME_LEN 50
+#define MAX_SCORES 10
 
 typedef struct {
     int roll_no;
     char name[NAME_LEN];
-    float scores[10];
+    float scores[MAX_SCORES];
     int num_scores;
     float average;
     char letter_grade;
@@ -39,6 +40,14 @@ int roll_no_exists(int roll_no) {
     return 0;
 }
 
+// Returns the index of the student with this roll number, or -1 if not found.
+int find_index_by_roll(int roll_no) {
+    for (int i = 0; i < student_count; i++) {
+        if (students[i].roll_no == roll_no) return i;
+    }
+    return -1;
+}
+
 void add_student() {
     if (student_count >= MAX_STUDENTS) {
         printf("Cannot add more students. Limit reached.\n");
@@ -57,9 +66,9 @@ void add_student() {
     printf("Enter student name: ");
     scanf(" %[^\n]", s->name);
 
-    printf("How many subject scores (1-10)? ");
+    printf("How many subject scores (1-%d)? ", MAX_SCORES);
     scanf("%d", &s->num_scores);
-    if (s->num_scores < 1 || s->num_scores > 10) {
+    if (s->num_scores < 1 || s->num_scores > MAX_SCORES) {
         printf("Invalid number of scores. Defaulting to 1.\n");
         s->num_scores = 1;
     }
@@ -173,6 +182,94 @@ void print_toppers() {
     }
 }
 
+void delete_student() {
+    if (student_count == 0) {
+        printf("No students recorded yet.\n");
+        return;
+    }
+
+    int roll_no;
+    printf("Enter roll number of student to delete: ");
+    scanf("%d", &roll_no);
+
+    int idx = find_index_by_roll(roll_no);
+    if (idx == -1) {
+        printf("No student found with roll number %d.\n", roll_no);
+        return;
+    }
+
+    printf("Delete %s (Roll No: %d)? (y/n): ", students[idx].name, students[idx].roll_no);
+    char confirm;
+    scanf(" %c", &confirm);
+    if (confirm != 'y' && confirm != 'Y') {
+        printf("Deletion cancelled.\n");
+        return;
+    }
+
+    // Shift everything after idx back by one to close the gap.
+    for (int i = idx; i < student_count - 1; i++) {
+        students[i] = students[i + 1];
+    }
+    student_count--;
+
+    printf("Student deleted.\n");
+}
+
+void update_student() {
+    if (student_count == 0) {
+        printf("No students recorded yet.\n");
+        return;
+    }
+
+    int roll_no;
+    printf("Enter roll number of student to update: ");
+    scanf("%d", &roll_no);
+
+    int idx = find_index_by_roll(roll_no);
+    if (idx == -1) {
+        printf("No student found with roll number %d.\n", roll_no);
+        return;
+    }
+
+    Student* s = &students[idx];
+    int choice;
+
+    printf("\nUpdating %s (Roll No: %d)\n", s->name, s->roll_no);
+    printf("1. Update name\n");
+    printf("2. Update scores\n");
+    printf("3. Update both\n");
+    printf("Enter choice: ");
+    scanf("%d", &choice);
+
+    if (choice == 1 || choice == 3) {
+        printf("Enter new name: ");
+        scanf(" %[^\n]", s->name);
+    }
+
+    if (choice == 2 || choice == 3) {
+        printf("How many subject scores (1-%d)? ", MAX_SCORES);
+        scanf("%d", &s->num_scores);
+        if (s->num_scores < 1 || s->num_scores > MAX_SCORES) {
+            printf("Invalid number of scores. Defaulting to 1.\n");
+            s->num_scores = 1;
+        }
+        for (int i = 0; i < s->num_scores; i++) {
+            printf("Enter score %d (0-100): ", i + 1);
+            scanf("%f", &s->scores[i]);
+        }
+        s->average = calculate_average(s);
+        s->letter_grade = assign_letter_grade(s->average);
+    }
+
+    if (choice < 1 || choice > 3) {
+        printf("Invalid choice. No changes made.\n");
+        return;
+    }
+
+    printf("Updated %s (Roll No: %d) - Average: %.2f (%c)\n",
+           s->name, s->roll_no, s->average, s->letter_grade);
+}
+
 int main() {
     int choice;
 
@@ -184,7 +281,9 @@ int main() {
         printf("3. Class statistics\n");
         printf("4. Search student by name\n");
         printf("5. Toppers list\n");
-        printf("6. Exit\n");
+        printf("6. Delete student\n");
+        printf("7. Update student\n");
+        printf("8. Exit\n");
         printf("Enter choice: ");
 
         if (scanf("%d", &choice) != 1) {
@@ -210,6 +309,12 @@ int main() {
                 print_toppers();
                 break;
             case 6:
+                delete_student();
+                break;
+            case 7:
+                update_student();
+                break;
+            case 8:
                 printf("Goodbye!\n");
                 return 0;
             default:
